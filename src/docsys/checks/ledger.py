@@ -163,8 +163,12 @@ def _ledger(path: str, ledger: Located | None) -> tuple[Ledger | None, list[Find
         findings.extend(problems)
         if entry is not None:
             entries.append(entry)
-    lagging_findings, lagging = _lagging(path, top["lagging"]) if "lagging" in top else ([], [])
-    findings = findings or _order(path, listed.line, entries)
+    lagging_findings: list[Finding] = []
+    lagging: list[Lagging] = []
+    if "lagging" in top:
+        lagging_findings, lagging = _lagging(path, top["lagging"])
+    if not findings:
+        findings = _order(path, listed.line, entries)
     findings = findings + lagging_findings
     return (None if findings else Ledger(entries, lagging)), findings
 

@@ -17,9 +17,10 @@ Repository = "https://github.com/Skl8em/docsys"
 
 [dependency-groups]
 dev = [
-    "basedpyright>=1.40.2",
-    "pytest>=8",
-    "ruff>=0.17.0",
+    "basedpyright>=1.40",
+    "pytest>=9.1",
+    "ruff>=0.17",
+    "ty>=0.0.95",
     "types-pyyaml>=6.0.12.20260906",
 ]
 
@@ -32,29 +33,3 @@ packages = ["src/docsys"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-
-[tool.basedpyright]
-# The one type checker, run the same way by the editor (the basedpyright extension
-# finds this environment's copy) and by `tests/test_tooling.py`. Strict, plus `Any`
-# refused wherever it appears: untyped data is bound to `object` and narrowed.
-include = ["src", "tests"]
-pythonVersion = "3.11"
-typeCheckingMode = "strict"
-reportAny = "error"
-reportExplicitAny = "error"
-
-[tool.ruff]
-# Linter and formatter, run by the editor (the Ruff extension uses this
-# environment's copy) and by `tests/test_tooling.py`. The Python version comes
-# from `requires-python`.
-line-length = 120
-# `legacy/` is kept as found, retired code that does not run (see its README): it
-# stays out of ruff, and out of basedpyright by `include` above. `force-exclude` makes
-# the editor honour it on an open file.
-extend-exclude = ["legacy"]
-force-exclude = true
-
-[tool.ruff.lint]
-select = ["E", "W", "F", "I", "UP", "B", "PT", "RUF", "SIM"]
-# The en dash is deliberate in messages ("columns 0–4").
-allowed-confusables = ["–"]

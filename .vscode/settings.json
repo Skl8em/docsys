@@ -1,16 +1,18 @@
 {
-  // The editor runs the same tools, at the same versions and with the same
-  // configuration (pyproject.toml), as `tests/test_tooling.py`: the copies `uv sync`
-  // locks into this repository's .venv. Nothing here sets a rule; rules live in
-  // pyproject.toml.
+  // Rendered from the tools template: change it there, then `copier update`.
+  // The rules live in the tools' own files (ruff.toml, pyrightconfig.json, ty.toml,
+  // .markdownlint-cli2.jsonc), which `just check` reads too; this file only
+  // says which binaries the editor runs.
+
+  // The interpreter, and the tools uv locks into .venv (`just setup`) at the versions CI runs.
   "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
-
-  // basedpyright (detachhead.basedpyright) replaces Pylance's checking, and loads the
-  // copy in the selected environment.
+  // No language server from the Python extension: ty serves completion, hover and
+  // go-to; ty and basedpyright both report diagnostics, side by side, as `just check` does.
+  "python.languageServer": "None",
   "basedpyright.importStrategy": "fromEnvironment",
-
-  // Ruff (charliermarsh.ruff) lints and formats. Named by path, so a missing .venv is
-  // an error rather than a silent fallback to the extension's own, older copy.
+  "basedpyright.disableLanguageServices": true,
+  // ty and Ruff by path: a missing .venv is an error, not a silent fallback to the extension's own copy.
+  "ty.path": ["${workspaceFolder}/.venv/bin/ty"],
   "ruff.path": ["${workspaceFolder}/.venv/bin/ruff"],
   "[python]": {
     "editor.defaultFormatter": "charliermarsh.ruff",
@@ -18,6 +20,15 @@
     "editor.codeActionsOnSave": {
       "source.fixAll.ruff": "explicit",
       "source.organizeImports.ruff": "explicit"
+    }
+  },
+
+  // The markdownlint extension reads .markdownlint-cli2.jsonc but runs the engine it
+  // bundles, which can be newer than the CLI the devShell pins: a rule the CLI does
+  // not know yet can show in the editor only.
+  "[markdown]": {
+    "editor.codeActionsOnSave": {
+      "source.fixAll.markdownlint": "explicit"
     }
   }
 }

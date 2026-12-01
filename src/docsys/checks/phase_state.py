@@ -73,7 +73,11 @@ def check(workspace: Path, config: Config) -> list[Finding]:
     findings = _folders(ledger, phases, phases["ledger"], files(workspace, under=phases["root"]))
     for table in phases["tables"]:
         findings += _table(ledger, phases, table["path"], re.compile(table["row"]), texts.get(table["path"], ""))
-    frozen = {path for path, fm in frontmatters.items() if fm and fm.get("status", (None, 0))[0] in FROZEN_STATUSES}
+    frozen = {
+        path
+        for path, fm in frontmatters.items()
+        if fm is not None and fm.get("status", (None, 0))[0] in FROZEN_STATUSES
+    }
     findings += _mentions(ledger, re.compile(phases["mention"]), texts, frozen)
     findings += _status(ledger, phases["status"]["path"], re.compile(phases["status"]["line"]), texts)
     findings += _fields(ledger, phases, frontmatters)

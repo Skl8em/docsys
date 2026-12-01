@@ -161,9 +161,9 @@ def build(root: Path, case: Case) -> Path:
     git(root, "init", "-q", "-b", "main")
     ids: dict[str, str] = {}
     for commit in case.history:
-        if commit.branch:
+        if commit.branch is not None:
             switch(root, commit.branch)
-        if commit.merge:
+        if commit.merge is not None:
             git(root, "merge", "-q", "--no-ff", "-m", commit.message, commit.merge)
         else:
             for path, text in commit.files.items():
@@ -175,11 +175,11 @@ def build(root: Path, case: Case) -> Path:
                     target.write_text(text, encoding="utf-8")
                     git(root, "add", path)
             git(root, "commit", "-q", "-m", commit.message)
-        if commit.label:
+        if commit.label is not None:
             ids[commit.label] = git(root, "rev-parse", "HEAD").stdout.strip()
     if case.detached:
         git(root, "switch", "-q", "--detach")
-    elif case.branch:
+    elif case.branch is not None:
         switch(root, case.branch)
     config = case.config
     for label, commit_id in ids.items():
