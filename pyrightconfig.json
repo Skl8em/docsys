@@ -1,0 +1,17 @@
+{
+  // Rendered from the tools template: change it there, then `copier update`.
+  // Read by `just check` and by the editors' basedpyright. It takes precedence
+  // over any [tool.basedpyright] table in pyproject.toml.
+  // The oldest supported version, not the devShell's interpreter.
+  "pythonVersion": "3.11",
+  "typeCheckingMode": "strict",
+  // Any is refused wherever it appears, not only when implicit.
+  "reportAny": "error",
+  "reportExplicitAny": "error",
+  // The project's `python_exclude` answer (.copier-answers.yml), after pyright's own defaults,
+  // which setting `exclude` replaces.
+  "exclude": ["**/node_modules", "**/__pycache__", "**/.*", "legacy"],
+  "ignore": ["legacy"],
+  "venvPath": ".",
+  "venv": ".venv"
+}

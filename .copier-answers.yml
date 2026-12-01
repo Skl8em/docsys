@@ -1,0 +1,22 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: v0.3.0
+_src_path: https://github.com/Skl8em/tools.git
+ci: true
+ci_full_history: false
+ci_submodules: false
+copyright_holder: Benjamin Claverie
+forge: github
+languages:
+- python
+- markdown
+license: GPL-3.0-or-later
+markdown_custom_rules: []
+markdown_exclude: []
+markdown_rules: {}
+project_name: docsys
+python_exclude:
+- legacy
+python_min: '3.11'
+python_skeleton: false
+python_tests: true
+tools_flake: github:Skl8em/tools

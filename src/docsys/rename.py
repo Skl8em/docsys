@@ -59,7 +59,8 @@ def _rewrite_target(raw: str, old_dir: str, new_dir: str, file_moved: bool, old:
     match = TARGET_RE.match(stripped)
     if match is None:
         return raw
-    token, tail = match.group(1), match.group(2) or ""
+    # `Match.group` is typed `str | Any`: str() fixes the type, and says it is a str.
+    token, tail = str(match.group(1)), str(match.group(2) or "")
     path, hash_, anchor = token.partition("#")
     if not path or path.startswith(("<", "/")) or "…" in path:
         return raw

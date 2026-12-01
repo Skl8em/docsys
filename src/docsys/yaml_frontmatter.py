@@ -58,7 +58,10 @@ class StrictLoader(yaml.SafeLoader):
 
     # The signature is PyYAML's, `Any` included: an override must accept and return
     # what the base class does.
-    def construct_mapping(self, node: yaml.MappingNode, deep: bool = False) -> dict[Hashable, Any]:
+    # `typing.override` is Python 3.12; the floor is 3.11.
+    def construct_mapping(  # ty: ignore[missing-override-decorator]
+        self, node: yaml.MappingNode, deep: bool = False
+    ) -> dict[Hashable, Any]:
         seen: set[object] = set()
         for key_node, _ in node.value:
             key: object = self.construct_object(key_node, deep=deep)
@@ -110,7 +113,7 @@ def parse(text: str) -> Frontmatter | None:
         mark = exc.problem_mark or exc.context_mark
         line = mark.line + offset if mark else 1
         message = exc.problem or str(exc)
-        if exc.context and exc.context_mark:
+        if exc.context is not None and exc.context != "" and exc.context_mark is not None:
             message += f" ({exc.context}, from line {exc.context_mark.line + offset})"
         raise FrontmatterError(line, message) from None
     finally:

@@ -27,5 +27,6 @@ class Finding:
     message: str
     fix: str  # the edit that clears it, addressed to a reader with no other context
 
-    def __str__(self) -> str:
+    # `typing.override` is Python 3.12; the floor is 3.11.
+    def __str__(self) -> str:  # ty: ignore[missing-override-decorator]
         return f"{self.path}:{self.line}: {self.rule}: {self.message} — fix: {self.fix}"

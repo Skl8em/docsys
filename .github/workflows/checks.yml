@@ -1,3 +1,5 @@
+# Rendered from the tools template: change it there, then `copier update`.
+# The same pinned toolchain (flake.lock) and the same gate (`just check`) as local.
 name: checks
 
 on:
@@ -5,12 +7,16 @@ on:
   pull_request:
 
 jobs:
-  tests:
+  gate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7.0.1
-      # Installs Nix with flakes enabled.
-      - uses: DeterminateSystems/nix-installer-action@v23
-      # The same pinned toolchain (flake.lock) and the same locked environment as local.
-      - run: nix develop --command uv sync --locked
-      - run: nix develop --command uv run --locked pytest
+      # Actions are pinned by commit: a tag can be moved, a commit cannot.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Upstream Nix, with flakes enabled.
+      - uses: cachix/install-nix-action@448cde739abec1eaf0646249e3d25bb8d9bc7702 # v31.11.2
+      # Two steps so the step timings separate fetching/building the devShell
+      # from running the gate; `--timestamp` stamps each recipe's start in the log.
+      - name: Build the devShell
+        run: nix develop --command true
+      - name: Gate
+        run: nix develop --command just --timestamp check

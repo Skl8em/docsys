@@ -1,8 +1,15 @@
-__pycache__/
-*.py[cod]
+# Rendered from the tools template: change it there, then `copier update`.
+.direnv/
+result
 .venv/
-*.egg-info/
+__pycache__/
 dist/
-build/
 .pytest_cache/
+.ruff_cache/
+*.py[cod]
+# Finder's per-folder view settings, written wherever a folder is opened
 .DS_Store
+# Claude Code's per-user settings
+.claude/settings.local.json
+*.egg-info/
+build/

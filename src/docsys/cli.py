@@ -131,7 +131,8 @@ def _id(args: Arguments) -> int:
     except ValueError as exc:
         print(f"docsys: {exc}", file=sys.stderr)
         return exitcodes.ERROR
-    print(f"{ulid}-{args.slug}" if args.slug else ulid)
+    # An empty slug is no slug.
+    print(ulid if args.slug is None or args.slug == "" else f"{ulid}-{args.slug}")
     return exitcodes.OK
 
 

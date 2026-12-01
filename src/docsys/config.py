@@ -310,7 +310,7 @@ def _register(value: object) -> Register:
         if not 0 <= column < columns:
             raise ConfigError(
                 f"`register.{key}` ({column}) is outside the row: `register.columns` is "
-                f"{columns}, so columns are numbered 0–{columns - 1} — fix: correct one of them."
+                f"{columns}, so columns are numbered 0–{columns - 1} — fix: correct one of them."  # noqa: RUF001 -- the en dash is deliberate in messages
             )
     patterns = {key: _regex(raw[key], f"register.{key}", groups=groups) for key, groups in PATTERN_GROUPS.items()}
     return Register(
@@ -328,7 +328,7 @@ def _paired_change(value: object) -> PairedChange:
     since = raw["since"]
     if not isinstance(since, str) or not re.fullmatch(r"[0-9a-f]{7,40}", since):
         raise ConfigError(
-            f"`paired_change.since` must be a commit id (7–40 lowercase hex digits), "
+            f"`paired_change.since` must be a commit id (7–40 lowercase hex digits), "  # noqa: RUF001 -- the en dash is deliberate in messages
             f"got {since!r} — fix: write the id of the commit after which the rule applies."
         )
     lists = {
