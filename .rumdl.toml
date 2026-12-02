@@ -17,3 +17,6 @@ reflow-mode = "sentence-per-line"
 
 [MD024]
 siblings-only = true
+
+[MD076]
+style = "tight"

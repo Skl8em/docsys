@@ -11,7 +11,9 @@ languages:
 - markdown
 license: GPL-3.0-or-later
 markdown_exclude: []
-markdown_rules: {}
+markdown_rules:
+    MD076:
+      style: tight
 project_name: docsys
 python_exclude:
 - legacy
