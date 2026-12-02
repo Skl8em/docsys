@@ -6,6 +6,7 @@
 # MD013 does it, in `sentence-per-line` mode, and `rumdl check --fix` joins and splits lines
 # to match. `line-length = 0` because a line is as long as its sentence.
 # MD024: sections may share a name under different parents.
+# MD076: no blank line between the items of a list; the default, `consistent`, gave different verdicts on rumdl 0.3.4 and 0.3.5.
 # The project's `markdown_exclude` and `markdown_rules` answers (.copier-answers.yml) follow.
 
 [global]

@@ -1,5 +1,5 @@
 # Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
-_commit: v0.5.0
+_commit: v0.6.0
 _src_path: https://github.com/Skl8em/tools.git
 ci: true
 ci_full_history: false
@@ -11,9 +11,7 @@ languages:
 - markdown
 license: GPL-3.0-or-later
 markdown_exclude: []
-markdown_rules:
-    MD076:
-      style: tight
+markdown_rules: {}
 project_name: docsys
 python_exclude:
 - legacy
