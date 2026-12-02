@@ -1,0 +1,19 @@
+# Rendered from the tools template: change it there, then `copier update`.
+# Read by `just check` (rumdl, pinned by the devShell) and by the VS Code extension, which
+# runs the binary on the PATH (`rumdl.server.path` in .vscode/settings.json), so one version.
+#
+# The convention is one sentence per line, no break inside a sentence (README, "Line breaks"):
+# MD013 does it, in `sentence-per-line` mode, and `rumdl check --fix` joins and splits lines
+# to match. `line-length = 0` because a line is as long as its sentence.
+# MD024: sections may share a name under different parents.
+# The project's `markdown_exclude` and `markdown_rules` answers (.copier-answers.yml) follow.
+
+[global]
+
+[MD013]
+line-length = 0
+reflow = true
+reflow-mode = "sentence-per-line"
+
+[MD024]
+siblings-only = true

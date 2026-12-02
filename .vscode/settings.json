@@ -1,7 +1,7 @@
 {
   // Rendered from the tools template: change it there, then `copier update`.
   // The rules live in the tools' own files (ruff.toml, pyrightconfig.json, ty.toml,
-  // .markdownlint-cli2.jsonc), which `just check` reads too; this file only
+  // .rumdl.toml), which `just check` reads too; this file only
   // says which binaries the editor runs.
 
   // The interpreter, and the tools uv locks into .venv (`just setup`) at the versions CI runs.
@@ -23,12 +23,13 @@
     }
   },
 
-  // The markdownlint extension reads .markdownlint-cli2.jsonc but runs the engine it
-  // bundles, which can be newer than the CLI the devShell pins: a rule the CLI does
-  // not know yet can show in the editor only.
+  // The rumdl extension reads .rumdl.toml and runs the rumdl on the PATH, which inside
+  // the devShell is the one `just check` runs: "rumdl" names it, so a PATH without it
+  // fails in the editor instead of falling back to the binary the extension bundles.
+  "rumdl.server.path": "rumdl",
   "[markdown]": {
     "editor.codeActionsOnSave": {
-      "source.fixAll.markdownlint": "explicit"
+      "source.fixAll.rumdl": "explicit"
     }
   }
 }
