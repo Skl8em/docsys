@@ -6,7 +6,7 @@
     "astral-sh.ty",
     "charliermarsh.ruff",
     "ms-python.python",
-    "DavidAnson.vscode-markdownlint"
+    "rvben.rumdl"
   ],
   // Pylance is closed-source and bundles a pyright the project cannot pin.
   "unwantedRecommendations": ["ms-python.vscode-pylance"]

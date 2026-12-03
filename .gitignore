@@ -1,6 +1,7 @@
 # Rendered from the tools template: change it there, then `copier update`.
 .direnv/
 result
+.rumdl_cache/
 .venv/
 __pycache__/
 dist/

@@ -11,7 +11,7 @@
       "code_actions_on_format": { "source.organizeImports.ruff": true },
       "format_on_save": "on"
     },
-    // Zed formats with Prettier, whose Markdown style markdownlint does not check.
+    // Zed formats with Prettier, whose Markdown style rumdl does not check.
     "Markdown": {
       "format_on_save": "off"
     }
