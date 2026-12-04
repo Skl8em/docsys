@@ -63,7 +63,9 @@ def documents(workspace: Path, scope: Scope) -> list[str]:
 
 def excluded(workspace: Path, scope: Scope) -> list[Excluded]:
     """The workspace's documents the scope leaves out, with the first exclusion
-    that took each out, sorted by path: the documents still owed."""
+    that took each out, sorted by path: the documents still owed. Only their paths are
+    listed; a caller that reads one opens it only when it needs to (the ULID check,
+    for a reference nothing in scope answers) and survives a file it cannot decode."""
     left_out: list[Excluded] = []
     for path in files(workspace, suffix=".md"):
         taken = exclusion(scope, path)
