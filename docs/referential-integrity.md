@@ -20,6 +20,8 @@ It explains a *mechanism*; what supersession means as a coordinate belongs to th
 The ULID check, [`src/docsys/checks/ulids.py`](../src/docsys/checks/ulids.py), does two things: it checks that every `id` is a valid, unique ULID (`ulids/form`, `ulids/unique`), and it checks the pointers between records.
 A record without an `id` is permitted; wherever something names it, its identity is its filename stem, the convention that predates ULIDs and that most of the documentation system's records still follow.
 A document whose frontmatter cannot be read is skipped here and reported once, by the frontmatter check.
+A reference may name a record the scope excludes, and then resolves, since an exclusion takes a document out of the checks and not out of the project.
+The excluded documents are read only to answer a reference that nothing in scope answers, so a run whose references all resolve in scope never opens them; and one that cannot be read, a file that is not UTF-8, is skipped, then named in the `ulids/resolve` finding of a reference that still resolves to nothing, since it may have been the record the reference meant.
 
 Four rules catch the ways `supersedes` / `superseded-by` can go stale without anything failing:
 

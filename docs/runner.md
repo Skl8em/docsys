@@ -47,6 +47,11 @@ A check whose section `docsys.yaml` leaves out returns no finding: the register,
 The runner does not decide this.
 Each check does, from its own section, so a check called directly (as the conformance suite calls it) behaves as it does in a run.
 
+## Why the engine is written to be ported
+
+The engine stays in Python, designed so that a port could replace it: each rule is stated as data in [`conformance/`](../conformance/), and a change that makes a rule lean on Python (a Python parser, a library's behaviour a port would have to copy) is weighed against that.
+[ADR-045](https://github.com/Skl8em/documentality/blob/main/phases/rush-to-mvp/phase-14-adoption/engine-language.md) states the decision, the constraints it puts on a change, and the three conditions on which the question of Rust reopens.
+
 ## The tools
 
 Some checks need a program `docsys` does not carry: a Markdown linter that needs Node, a spell checker.
