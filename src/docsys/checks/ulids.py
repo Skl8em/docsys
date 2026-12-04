@@ -12,14 +12,19 @@ to; a register whose configured row shape finds no row is an error, not a pass,
 since it would switch the comparison off without a word.
 
 A reference may name a record the scope excludes: it resolves, and the excluded record,
-which is not checked, is not asked to name it back.
+which is not checked, is not asked to name it back. The excluded documents are read only
+when a reference is left unresolved by the records in scope, and one that cannot be read
+is skipped, then named in the finding of a reference that still resolves to nothing.
 A `<...>` reference is a template's fill-in and is skipped. A document whose
 frontmatter cannot be read is left to the frontmatter check. Findings come in the
 order of their path, then their line.
 """
 
+import functools
 import posixpath
 import re
+from collections.abc import Callable
+from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Final, TypeGuard
 
@@ -45,6 +50,18 @@ REF_FIELDS: Final = (SUPERSEDES, SUPERSEDED_BY)
 INVERSE: Final = {SUPERSEDES: SUPERSEDED_BY, SUPERSEDED_BY: SUPERSEDES}
 
 Records = dict[str, Frontmatter]  # path -> frontmatter ({} when the document has none)
+
+
+@dataclass(frozen=True)
+class Outside:
+    """The records the scope excludes: how each is named, and the paths of those that
+    could not be read."""
+
+    names: set[str]
+    unreadable: list[str]
+
+
+Lookup = Callable[[], Outside]  # reads the excluded documents the first time it is called
 
 
 def _is_list(value: object) -> TypeGuard[list[object]]:
@@ -146,21 +163,32 @@ def _find_cycles(successors: dict[str, list[str]]) -> list[list[str]]:
     return cycles
 
 
-def _outside(workspace: Path, config: Config) -> set[str]:
-    """How the records the scope excludes are named. A reference to one resolves: an
-    exclusion takes a document out of the checks, not out of the project. It is not
-    checked, so it is not asked to name the reference back."""
-    names: set[str] = set()
-    for item in excluded(workspace, config["scope"]):
-        try:
-            frontmatter = load(workspace / item.path) or {}
-        except FrontmatterError:
-            frontmatter = {}
-        names.add(_identity(item.path, frontmatter))
-    return names
+def _outside(workspace: Path, config: Config) -> Lookup:
+    """How the records the scope excludes are named, read on the first call and not
+    before: a reference to one resolves, since an exclusion takes a document out of the
+    checks, not out of the project. It is not checked, so it is not asked to name the
+    reference back. A document that cannot be read (not UTF-8, say) is listed, not
+    fatal."""
+
+    @functools.cache
+    def read() -> Outside:
+        names: set[str] = set()
+        unreadable: list[str] = []
+        for item in excluded(workspace, config["scope"]):
+            try:
+                frontmatter = load(workspace / item.path) or {}
+            except FrontmatterError:
+                frontmatter = {}
+            except (UnicodeDecodeError, OSError):
+                unreadable.append(item.path)
+                continue
+            names.add(_identity(item.path, frontmatter))
+        return Outside(names, unreadable)
+
+    return read
 
 
-def _references(records: Records, outside: set[str]) -> list[Finding]:
+def _references(records: Records, outside: Lookup) -> list[Finding]:
     index = {_identity(path, frontmatter): path for path, frontmatter in records.items()}
     findings: list[Finding] = []
     resolved: dict[tuple[str, str], list[str]] = {}  # (path, field) -> the records it names
@@ -172,15 +200,19 @@ def _references(records: Records, outside: set[str]) -> list[Finding]:
             lines[path, field] = line
             for reference in _references_in(value):
                 target = index.get(reference)
-                if target is None and reference in outside:
+                if target is None and reference in outside().names:
                     continue
                 if target is None:
+                    unreadable = outside().unreadable
+                    unread = (
+                        f" (excluded documents that could not be read: {', '.join(unreadable)})" if unreadable else ""
+                    )
                     findings.append(
                         Finding(
                             RESOLVE.id,
                             path,
                             line,
-                            f"`{field}: {reference}` does not resolve to any record's `id` or filename",
+                            f"`{field}: {reference}` does not resolve to any record's `id` or filename{unread}",
                             "correct the reference to an existing record's `id` or filename stem, "
                             "or set the field to null",
                         )
